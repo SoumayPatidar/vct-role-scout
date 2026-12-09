@@ -83,8 +83,7 @@ Leave it running. Open http://127.0.0.1:8000/docs to try `/predict` by hand.
 ```
 cd vct-role-scout
 pip install -r client/requirements.txt
-cd client
-streamlit run app.py
+streamlit run client/app.py
 ```
 The app opens at http://localhost:8501. If the server is not running, the Scout tab says so.
 
