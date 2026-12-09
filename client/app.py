@@ -29,6 +29,9 @@ st.set_page_config(page_title="VCT Role Scout", layout="wide")
 # where the FastAPI server runs (set API_URL when the server is deployed somewhere else)
 API_URL = os.environ.get("API_URL", "http://127.0.0.1:8000")
 DATA = Path(__file__).resolve().parent.parent / "data"
+SERVER_DOWN = (f"Could not reach the model server at {API_URL}. If you run it yourself, start it with "
+               "`uvicorn server:app` in the server folder. On the public version the free server sleeps after "
+               "15 minutes without visitors: wait a minute and refresh the page.")
 
 RED = "#FF4655"
 DARK = "#0F1923"
@@ -127,10 +130,10 @@ def load_images():
 
 @st.cache_data(ttl=300)
 def get_model_info():
-    try:
-        return requests.get(f"{API_URL}/model-info", timeout=10).json()
-    except Exception:
-        return None
+        # only a good answer is cached; if the server is down this raises, so the next visit tries again
+    r = requests.get(f"{API_URL}/model-info", timeout=90)
+    r.raise_for_status()
+    return r.json()
 
 
 agents, maps, players = load_data()
@@ -256,14 +259,11 @@ GROUP_TEXT = {"Duelist": "entry fragger", "Sentinel": "anchor / site holder", "U
 
 @st.cache_data(ttl=600)
 def ask_server(values):
-    # sends the stats to the FastAPI server, returns (answer, error message)
-    try:
-        r = requests.post(f"{API_URL}/predict", json=dict(values), timeout=15)
-    except requests.exceptions.RequestException:
-        return None, f"Could not reach the model server at {API_URL}. Start it with `uvicorn server:app` in the server folder."
+        # sends the stats to the FastAPI server; only a good answer is cached, errors are raised
+    r = requests.post(f"{API_URL}/predict", json=dict(values), timeout=90)
     if r.status_code != 200:
-        return None, f"The server did not accept these numbers (status {r.status_code}): {r.text[:300]}"
-    return r.json(), None
+        raise ValueError(f"The server did not accept these numbers (status {r.status_code}): {r.text[:300]}")
+    return r.json()
 
 
 @st.cache_data
@@ -323,7 +323,13 @@ with tab_scout:
                                                    step=steps[key], key="in_" + key)
         request = tuple(values.items())
 
-    answer, error = ask_server(request)
+    try:
+        with st.spinner("Asking the model server..."):
+            answer, error = ask_server(request), None
+    except requests.exceptions.RequestException:
+        answer, error = None, SERVER_DOWN
+    except ValueError as e:
+        answer, error = None, str(e)
 
     if error:
         st.error(error)
@@ -441,9 +447,12 @@ def confusion_chart(cm, labels, title):
 
 #  HOW SURE IS IT TAB
 with tab_model:
-    info = get_model_info()
+    try:
+        info = get_model_info()
+    except requests.exceptions.RequestException:
+        info = None
     if info is None:
-        st.error(f"Could not reach the model server at {API_URL}. Start it with `uvicorn server:app` in the server folder.")
+        st.error(SERVER_DOWN)
     else:
         four = info["four_roles"]
         st.markdown("## How good is the model?")
