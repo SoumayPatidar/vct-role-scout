@@ -109,14 +109,17 @@ The app opens at http://localhost:8501. If the server is not running, the Scout 
 - The "most similar pros" list uses plain distance between stats. It does not look at agents, maps or team.
 
 ## 6. AI use
-6. AI use
 
-I used Claude (Anthropic) as a coding assistant, and it wrote most of the code for the data cleaning, model training, server and Streamlit app.
+I used Claude (Anthropic) as a coding assistant, and it wrote most of the code for the data cleaning, model training, server and Streamlit app. 
 
-The project direction and key decisions were mine:
+The project direction and key decisions were mine: 
 
--Topic and data: I chose pro Valorant as the subject, found the Kaggle VCT dataset, and decided which files to use across the six seasons.
--Design: I set the visual direction (a dark, Riot-style dashboard with agent and map art) and asked for chart types that match the course topics.
--The question: I pushed for a tool with a real user (a scout or coach) instead of a plain classifier.
+-Topic and data: I chose pro Valorant as the subject, found the Kaggle VCT dataset, and decided which files to use across the six seasons. 
+
+-Design: I set the visual direction (a dark, Riot-style dashboard with agent and map art) and asked for chart types that match the course topics. 
+
+-The question: I pushed for a tool with a real user (a scout or coach) instead of a plain classifier. 
+
 -Model decisions: when the first model reached only 69.6%, I questioned the result, compared options, and chose to group Initiators and Controllers into one "Utility" class, which raised accuracy to 87.9%.
+
 -Checking: I required that every number come from the data, asked for a full re-test from a fresh copy, ran the app on my own laptop, and checked the results before submitting.
