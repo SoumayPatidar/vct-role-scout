@@ -1,0 +1,339 @@
+{
+  "train_years": "2021-2024",
+  "test_years": "2025-2026",
+  "train_rows": 10457,
+  "test_rows": 1389,
+  "flex_rows": 376,
+  "min_rounds": 100,
+  "clear_share": 70,
+  "baseline_accuracy": 0.592,
+  "baseline_group": "Utility",
+  "logreg_accuracy": 0.866,
+  "forest_accuracy": 0.879,
+  "forest_accuracy_95": [
+    0.862,
+    0.895
+  ],
+  "macro_f1": 0.787,
+  "new_player_rows": 402,
+  "new_player_accuracy": 0.848,
+  "confusion_matrix": [
+    [
+      349,
+      28,
+      43
+    ],
+    [
+      8,
+      73,
+      66
+    ],
+    [
+      1,
+      22,
+      799
+    ]
+  ],
+  "report": {
+    "Duelist": {
+      "precision": 0.9748603351955307,
+      "recall": 0.830952380952381,
+      "f1-score": 0.897172236503856,
+      "support": 420.0
+    },
+    "Sentinel": {
+      "precision": 0.5934959349593496,
+      "recall": 0.4965986394557823,
+      "f1-score": 0.5407407407407407,
+      "support": 147.0
+    },
+    "Utility": {
+      "precision": 0.8799559471365639,
+      "recall": 0.9720194647201946,
+      "f1-score": 0.923699421965318,
+      "support": 822.0
+    },
+    "accuracy": 0.8790496760259179,
+    "macro avg": {
+      "precision": 0.8161040724304813,
+      "recall": 0.766523495042786,
+      "f1-score": 0.7872041330699715,
+      "support": 1389.0
+    },
+    "weighted avg": {
+      "precision": 0.8783362359736522,
+      "recall": 0.8790496760259179,
+      "f1-score": 0.8751491382836571,
+      "support": 1389.0
+    }
+  },
+  "calibration": [
+    {
+      "bin": "(0.329, 0.5]",
+      "confidence": 0.449,
+      "accuracy": 0.475,
+      "count": 61
+    },
+    {
+      "bin": "(0.5, 0.6]",
+      "confidence": 0.548,
+      "accuracy": 0.569,
+      "count": 102
+    },
+    {
+      "bin": "(0.6, 0.7]",
+      "confidence": 0.655,
+      "accuracy": 0.779,
+      "count": 113
+    },
+    {
+      "bin": "(0.7, 0.8]",
+      "confidence": 0.752,
+      "accuracy": 0.686,
+      "count": 102
+    },
+    {
+      "bin": "(0.8, 0.9]",
+      "confidence": 0.851,
+      "accuracy": 0.894,
+      "count": 180
+    },
+    {
+      "bin": "(0.9, 1.0]",
+      "confidence": 0.97,
+      "accuracy": 0.981,
+      "count": 831
+    }
+  ],
+  "avg_confidence_clear": 0.859,
+  "avg_confidence_flex": 0.748,
+  "importance": {
+    "Assists Per Round": 0.2287,
+    "First Kills Per Round": 0.1035,
+    "First Deaths Per Round": 0.0364,
+    "Average Combat Score": 0.0088,
+    "Average Damage Per Round": 0.0063,
+    "Headshot %": 0.0057,
+    "Kills:Deaths": 0.0054,
+    "KAST %": 0.0011,
+    "Kills Per Round": -0.0004
+  },
+  "group_means": {
+    "Duelist": {
+      "Average Combat Score": 238.313,
+      "Kills:Deaths": 1.149,
+      "KAST %": 70.461,
+      "Average Damage Per Round": 148.844,
+      "Kills Per Round": 0.827,
+      "Assists Per Round": 0.194,
+      "First Kills Per Round": 0.172,
+      "First Deaths Per Round": 0.144,
+      "Headshot %": 23.151
+    },
+    "Sentinel": {
+      "Average Combat Score": 200.186,
+      "Kills:Deaths": 1.054,
+      "KAST %": 70.385,
+      "Average Damage Per Round": 128.939,
+      "Kills Per Round": 0.707,
+      "Assists Per Round": 0.208,
+      "First Kills Per Round": 0.091,
+      "First Deaths Per Round": 0.09,
+      "Headshot %": 23.786
+    },
+    "Utility": {
+      "Average Combat Score": 191.615,
+      "Kills:Deaths": 1.005,
+      "KAST %": 72.004,
+      "Average Damage Per Round": 124.559,
+      "Kills Per Round": 0.672,
+      "Assists Per Round": 0.319,
+      "First Kills Per Round": 0.072,
+      "First Deaths Per Round": 0.077,
+      "Headshot %": 24.872
+    }
+  },
+  "mistakes": [
+    {
+      "year": 2025,
+      "Tournament": "VCT 2025: EMEA Kickoff",
+      "Player": "hiro",
+      "Teams": "Natus Vincere",
+      "Main Role": "Sentinel",
+      "Group": "Sentinel",
+      "Predicted": "Utility",
+      "Confidence": 0.989
+    },
+    {
+      "year": 2025,
+      "Tournament": "VCT 2025: Americas Stage 2",
+      "Player": "Zellsis",
+      "Teams": "Sentinels",
+      "Main Role": "Sentinel",
+      "Group": "Sentinel",
+      "Predicted": "Utility",
+      "Confidence": 0.986
+    },
+    {
+      "year": 2025,
+      "Tournament": "Valorant Champions 2025",
+      "Player": "benjyfishy",
+      "Teams": "Team Heretics",
+      "Main Role": "Sentinel",
+      "Group": "Sentinel",
+      "Predicted": "Utility",
+      "Confidence": 0.966
+    },
+    {
+      "year": 2026,
+      "Tournament": "VCT 2026: Americas Stage 2",
+      "Player": "nightz",
+      "Teams": "ENVY",
+      "Main Role": "Duelist",
+      "Group": "Duelist",
+      "Predicted": "Utility",
+      "Confidence": 0.962
+    },
+    {
+      "year": 2025,
+      "Tournament": "VCT 2025: Pacific Stage 1",
+      "Player": "kellyS",
+      "Teams": "Global Esports",
+      "Main Role": "Sentinel",
+      "Group": "Sentinel",
+      "Predicted": "Utility",
+      "Confidence": 0.954
+    },
+    {
+      "year": 2025,
+      "Tournament": "VCT 2025: China Stage 1",
+      "Player": "Lysoar",
+      "Teams": "Wolves Esports",
+      "Main Role": "Sentinel",
+      "Group": "Sentinel",
+      "Predicted": "Utility",
+      "Confidence": 0.95
+    },
+    {
+      "year": 2025,
+      "Tournament": "Valorant Champions 2025",
+      "Player": "d4v41",
+      "Teams": "Paper Rex",
+      "Main Role": "Sentinel",
+      "Group": "Sentinel",
+      "Predicted": "Utility",
+      "Confidence": 0.946
+    },
+    {
+      "year": 2025,
+      "Tournament": "VCT 2025: China Stage 1",
+      "Player": "Abo",
+      "Teams": "Titan Esports Club",
+      "Main Role": "Sentinel",
+      "Group": "Sentinel",
+      "Predicted": "Utility",
+      "Confidence": 0.938
+    },
+    {
+      "year": 2025,
+      "Tournament": "VCT 2025: EMEA Stage 1",
+      "Player": "MAGNUM",
+      "Teams": "BBL Esports",
+      "Main Role": "Sentinel",
+      "Group": "Sentinel",
+      "Predicted": "Utility",
+      "Confidence": 0.934
+    },
+    {
+      "year": 2025,
+      "Tournament": "VCT 2025: Americas Stage 2",
+      "Player": "Xeppaa",
+      "Teams": "Cloud9",
+      "Main Role": "Sentinel",
+      "Group": "Sentinel",
+      "Predicted": "Utility",
+      "Confidence": 0.93
+    },
+    {
+      "year": 2025,
+      "Tournament": "VCT 2025: EMEA Kickoff",
+      "Player": "vakk",
+      "Teams": "BBL Esports",
+      "Main Role": "Sentinel",
+      "Group": "Sentinel",
+      "Predicted": "Utility",
+      "Confidence": 0.928
+    },
+    {
+      "year": 2026,
+      "Tournament": "VCT 2026: Pacific Stage 2",
+      "Player": "Raxcal",
+      "Teams": "Gen.G",
+      "Main Role": "Sentinel",
+      "Group": "Sentinel",
+      "Predicted": "Utility",
+      "Confidence": 0.926
+    },
+    {
+      "year": 2025,
+      "Tournament": "VCT 2025: Americas Kickoff",
+      "Player": "tuyz",
+      "Teams": "LOUD",
+      "Main Role": "Sentinel",
+      "Group": "Sentinel",
+      "Predicted": "Utility",
+      "Confidence": 0.914
+    },
+    {
+      "year": 2026,
+      "Tournament": "VCT 2026: Americas Stage 2",
+      "Player": "zekken",
+      "Teams": "MIBR",
+      "Main Role": "Duelist",
+      "Group": "Duelist",
+      "Predicted": "Utility",
+      "Confidence": 0.911
+    },
+    {
+      "year": 2026,
+      "Tournament": "VCT 2026: EMEA Stage 1",
+      "Player": "benjyfishy",
+      "Teams": "Team Heretics",
+      "Main Role": "Sentinel",
+      "Group": "Sentinel",
+      "Predicted": "Utility",
+      "Confidence": 0.909
+    }
+  ],
+  "four_roles": {
+    "accuracy": 0.696,
+    "baseline_accuracy": 0.293,
+    "test_rows": 1294,
+    "confusion_matrix": [
+      [
+        359,
+        18,
+        8,
+        35
+      ],
+      [
+        1,
+        277,
+        63,
+        38
+      ],
+      [
+        0,
+        165,
+        166,
+        17
+      ],
+      [
+        11,
+        22,
+        15,
+        99
+      ]
+    ]
+  }
+}
