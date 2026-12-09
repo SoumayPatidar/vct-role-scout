@@ -31,9 +31,9 @@ in training: 84.8%.
 
 ## 2. Where it runs
 
-Locally, on your own computer:
-- server: http://127.0.0.1:8000 (API docs at http://127.0.0.1:8000/docs)
-- client: http://localhost:8501
+- **Online:** YOUR-STREAMLIT-LINK (the app) and https://vct-role-scout-4.onrender.com/docs (the model server).
+  Both use free hosting. The server sleeps after 15 minutes without visitors, so the first load can take about a minute.
+- **Locally:** server at http://127.0.0.1:8000 (API docs at http://127.0.0.1:8000/docs), app at http://localhost:8501.
 
 ## 3. What is in the repository
 
