@@ -3,6 +3,6 @@ pandas>=2.0
 numpy>=1.26
 plotly>=5.20
 networkx>=3.2
-scikit-learn>=1.4
+scikit-learn==1.9.1
 requests>=2.31
 scikit-learn==1.9.1
